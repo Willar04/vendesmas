@@ -1,0 +1,2396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VendeMás — Motor de Ventas Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #151820;
+    --surface2: #1c2030;
+    --surface3: #242840;
+    --border: #2a2f45;
+    --accent: #00e5a0;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --accent4: #ef4444;
+    --text: #e8eaf0;
+    --text2: #8890a8;
+    --text3: #4a5070;
+    --whatsapp: #25d366;
+    --instagram: #e1306c;
+    --font: 'Sora', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    font-size: 14px;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 220px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+
+  .logo {
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo-mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-icon {
+    width: 34px;
+    height: 34px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .logo-text {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+
+  .logo-sub {
+    font-size: 10px;
+    color: var(--text2);
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  .nav {
+    padding: 12px 10px;
+    flex: 1;
+  }
+
+  .nav-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text3);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 8px 10px 4px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--text2);
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: all 0.15s;
+    margin-bottom: 2px;
+    position: relative;
+  }
+
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+
+  .nav-item.active {
+    background: rgba(0, 229, 160, 0.12);
+    color: var(--accent);
+  }
+
+  .nav-item .icon { font-size: 16px; width: 18px; text-align: center; }
+
+  .badge {
+    margin-left: auto;
+    background: var(--accent4);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+    min-width: 18px;
+    text-align: center;
+  }
+
+  .badge.green { background: var(--accent); color: #000; }
+
+  .sidebar-footer {
+    padding: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .client-selector {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    cursor: pointer;
+  }
+
+  .client-label { font-size: 10px; color: var(--text2); margin-bottom: 3px; }
+
+  .client-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* MAIN */
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .topbar {
+    padding: 0 24px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    flex-shrink: 0;
+  }
+
+  .page-title { font-size: 16px; font-weight: 700; }
+  .page-sub { font-size: 12px; color: var(--text2); margin-top: 1px; }
+
+  .topbar-actions { display: flex; align-items: center; gap: 12px; }
+
+  .btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+
+  .btn-primary { background: var(--accent); color: #000; }
+  .btn-primary:hover { background: #00c988; }
+  .btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { background: var(--surface3); }
+  .btn-sm { padding: 6px 12px; font-size: 12px; }
+  .btn-ghost { background: transparent; color: var(--text2); border: 1px solid var(--border); }
+  .btn-ghost:hover { color: var(--text); border-color: var(--text3); }
+
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+  }
+
+  /* VIEWS */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* DASHBOARD */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent-color, var(--accent));
+  }
+
+  .metric-label { font-size: 11px; color: var(--text2); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+  .metric-value { font-size: 28px; font-weight: 700; margin: 6px 0 4px; letter-spacing: -1px; }
+  .metric-change { font-size: 12px; color: var(--accent); }
+  .metric-change.down { color: var(--accent4); }
+  .metric-icon { position: absolute; right: 16px; top: 16px; font-size: 22px; opacity: 0.2; }
+
+  .dash-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* PIPELINE MINI */
+  .pipeline-row {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+
+  .pipeline-row:last-child { border-bottom: none; }
+
+  .avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .lead-info { flex: 1; }
+  .lead-name { font-size: 13px; font-weight: 600; }
+  .lead-product { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+  .status-pill {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .s-nuevo { background: rgba(124,58,237,0.2); color: #a78bfa; }
+  .s-contactado { background: rgba(245,158,11,0.2); color: #fbbf24; }
+  .s-cotizado { background: rgba(59,130,246,0.2); color: #60a5fa; }
+  .s-pago { background: rgba(0,229,160,0.2); color: var(--accent); }
+  .s-perdido { background: rgba(239,68,68,0.2); color: #f87171; }
+
+  .channel-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .ch-wa { background: var(--whatsapp); }
+  .ch-ig { background: var(--instagram); }
+
+  /* ACTIVITY */
+  .activity-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .activity-item:last-child { border-bottom: none; }
+  .activity-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-top: 4px; flex-shrink: 0; }
+  .activity-text { font-size: 12.5px; color: var(--text2); line-height: 1.5; }
+  .activity-text strong { color: var(--text); }
+  .activity-time { font-size: 11px; color: var(--text3); margin-top: 3px; }
+
+  /* CHART BARS */
+  .chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 100px;
+    margin-bottom: 8px;
+  }
+
+  .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+
+  .bar {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    background: var(--surface3);
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .bar.accent { background: var(--accent); }
+  .bar:hover { opacity: 0.8; }
+  .bar-label { font-size: 10px; color: var(--text3); }
+
+  /* INBOX */
+  .inbox-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 0;
+    height: calc(100vh - 108px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .inbox-list {
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .inbox-search {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .search-input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 13px;
+    outline: none;
+  }
+
+  .search-input::placeholder { color: var(--text3); }
+  .search-input:focus { border-color: var(--accent); }
+
+  .inbox-filters {
+    display: flex;
+    gap: 6px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .filter-chip {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    color: var(--text2);
+    background: transparent;
+    font-family: var(--font);
+    transition: all 0.15s;
+  }
+
+  .filter-chip.active { background: var(--accent); color: #000; border-color: var(--accent); }
+  .filter-chip:hover:not(.active) { border-color: var(--text3); color: var(--text); }
+
+  .conv-list { overflow-y: auto; flex: 1; }
+
+  .conv-item {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+  }
+
+  .conv-item:hover { background: var(--surface2); }
+  .conv-item.active { background: rgba(0,229,160,0.07); border-left: 2px solid var(--accent); }
+
+  .conv-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .conv-name { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .conv-time { font-size: 11px; color: var(--text3); }
+  .conv-preview { font-size: 12px; color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .conv-meta { display: flex; align-items: center; gap: 6px; margin-top: 5px; }
+
+  .unread-dot {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* CHAT */
+  .chat-area {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .chat-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .chat-status { font-size: 12px; color: var(--accent); }
+  .chat-actions { margin-left: auto; display: flex; gap: 8px; }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .msg { max-width: 70%; }
+
+  .msg.in { align-self: flex-start; }
+  .msg.out { align-self: flex-end; }
+
+  .msg-bubble {
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .msg.in .msg-bubble { background: var(--surface2); color: var(--text); border-bottom-left-radius: 2px; }
+  .msg.out .msg-bubble { background: rgba(0,229,160,0.15); color: var(--text); border-bottom-right-radius: 2px; border: 1px solid rgba(0,229,160,0.2); }
+
+  .msg-time { font-size: 10px; color: var(--text3); margin-top: 4px; padding: 0 4px; }
+  .msg.out .msg-time { text-align: right; }
+
+  .msg-auto { background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.2); border-radius: 8px; padding: 6px 12px; font-size: 11px; color: #a78bfa; align-self: center; }
+
+  .chat-input-area {
+    padding: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+  }
+
+  .chat-input {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 13px;
+    outline: none;
+    resize: none;
+    min-height: 42px;
+    max-height: 100px;
+  }
+
+  .chat-input:focus { border-color: var(--accent); }
+  .chat-input::placeholder { color: var(--text3); }
+
+  .quick-replies {
+    padding: 8px 14px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--border);
+  }
+
+  .qr-chip {
+    padding: 4px 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 11px;
+    color: var(--text2);
+    cursor: pointer;
+    font-family: var(--font);
+    transition: all 0.15s;
+  }
+
+  .qr-chip:hover { background: var(--surface3); color: var(--text); }
+
+  /* CRM / PIPELINE */
+  .kanban {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    height: calc(100vh - 108px);
+  }
+
+  .kanban-col {
+    min-width: 240px;
+    max-width: 240px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .kanban-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .kanban-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .col-count {
+    background: var(--surface2);
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text2);
+  }
+
+  .kanban-cards { padding: 12px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+
+  .kcard {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .kcard:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+  .kcard-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .kcard-name { font-size: 13px; font-weight: 600; }
+  .kcard-product { font-size: 12px; color: var(--text2); margin-bottom: 8px; }
+  .kcard-value { font-size: 13px; font-weight: 700; color: var(--accent); }
+  .kcard-meta { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .kcard-time { font-size: 11px; color: var(--text3); }
+
+  /* SEGUIMIENTOS */
+  .seg-layout { display: grid; grid-template-columns: 1fr 380px; gap: 20px; }
+
+  .flow-builder {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .flow-step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .flow-step::after {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 46px;
+    bottom: -20px;
+    width: 2px;
+    background: var(--border);
+  }
+
+  .flow-step:last-child::after { display: none; }
+
+  .step-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-body { flex: 1; }
+
+  .step-trigger {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  .step-message {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  .step-message:hover { border-color: var(--accent); }
+  .step-delay { font-size: 12px; color: var(--text3); margin-top: 6px; display: flex; align-items: center; gap: 6px; }
+
+  .seg-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .seg-stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+
+  /* PROMOS */
+  .promos-layout { display: grid; grid-template-columns: 1fr 360px; gap: 20px; }
+
+  .promo-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .promo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: border-color 0.15s;
+    cursor: pointer;
+  }
+
+  .promo-card:hover { border-color: var(--accent); }
+
+  .promo-type {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .promo-info { flex: 1; }
+  .promo-title { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+  .promo-meta { font-size: 12px; color: var(--text2); }
+  .promo-schedule { font-size: 12px; color: var(--text3); margin-top: 4px; }
+
+  .promo-status-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .ps-active { background: rgba(0,229,160,0.15); color: var(--accent); }
+  .ps-draft { background: var(--surface2); color: var(--text2); }
+  .ps-programado { background: rgba(245,158,11,0.15); color: var(--accent3); }
+
+  /* COBROS MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    width: 420px;
+    max-width: 90vw;
+  }
+
+  .modal-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+  .modal-sub { font-size: 13px; color: var(--text2); margin-bottom: 24px; }
+
+  .payment-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+
+  .pay-option {
+    background: var(--surface2);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    font-family: var(--font);
+  }
+
+  .pay-option:hover { border-color: var(--accent); }
+  .pay-option.selected { border-color: var(--accent); background: rgba(0,229,160,0.08); }
+  .pay-option .pay-icon { font-size: 28px; margin-bottom: 6px; }
+  .pay-option .pay-name { font-size: 13px; font-weight: 600; }
+  .pay-option .pay-desc { font-size: 11px; color: var(--text2); margin-top: 2px; }
+
+  .form-group { margin-bottom: 14px; }
+  .form-label { font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 6px; display: block; }
+  .form-input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 13px;
+    outline: none;
+  }
+  .form-input:focus { border-color: var(--accent); }
+
+  /* NOTIFICATION */
+  .notif {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 13px;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transform: translateX(120%);
+    transition: transform 0.3s ease;
+    max-width: 320px;
+  }
+
+  .notif.show { transform: translateX(0); }
+  .notif-icon { font-size: 18px; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+  /* TOGGLE */
+  .toggle {
+    width: 40px; height: 22px;
+    background: var(--surface3);
+    border-radius: 11px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.2s;
+    border: none;
+    flex-shrink: 0;
+  }
+
+  .toggle::after {
+    content: '';
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: white;
+    transition: transform 0.2s;
+  }
+
+  .toggle.on { background: var(--accent); }
+  .toggle.on::after { transform: translateX(18px); }
+
+  /* SELECT */
+  .form-select {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 13px;
+    outline: none;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .form-select:focus { border-color: var(--accent); }
+
+  /* TEXTAREA */
+  .form-textarea {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 13px;
+    outline: none;
+    resize: vertical;
+    min-height: 90px;
+  }
+
+  .form-textarea:focus { border-color: var(--accent); }
+
+  /* TAGS */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--mono);
+  }
+
+  .tag-green { background: rgba(0,229,160,0.1); color: var(--accent); }
+  .tag-purple { background: rgba(124,58,237,0.1); color: #a78bfa; }
+  .tag-amber { background: rgba(245,158,11,0.1); color: var(--accent3); }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .section-title { font-size: 15px; font-weight: 700; }
+  .section-sub { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+  /* METRIC MINI */
+  .metric-mini {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .metric-mini:last-child { border-bottom: none; }
+  .metric-mini-label { font-size: 13px; color: var(--text2); }
+  .metric-mini-val { font-size: 14px; font-weight: 700; }
+
+  /* PROGRESS */
+  .progress-bar {
+    height: 6px;
+    background: var(--surface3);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--accent);
+    transition: width 0.5s ease;
+  }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+  .flex { display: flex; }
+  .items-center { align-items: center; }
+  .gap-8 { gap: 8px; }
+  .gap-12 { gap: 12px; }
+  .ml-auto { margin-left: auto; }
+  .mb-16 { margin-bottom: 16px; }
+  .text-sm { font-size: 12px; }
+  .text-accent { color: var(--accent); }
+  .text-muted { color: var(--text2); }
+  .fw-600 { font-weight: 600; }
+
+  /* ===== WELCOME SCREEN ===== */
+  #welcomeScreen {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-y: auto;
+    padding: 60px 40px 60px;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  #welcomeScreen.hiding {
+    opacity: 0;
+    transform: scale(0.97);
+    pointer-events: none;
+  }
+
+  /* animated background grid */
+  #welcomeScreen::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,160,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,160,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+
+  /* glow blob */
+  #welcomeScreen::after {
+    content: '';
+    position: fixed;
+    top: -160px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(0,229,160,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .wlc-inner {
+    max-width: 960px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* badge */
+  .wlc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,229,160,0.1);
+    border: 1px solid rgba(0,229,160,0.25);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .wlc-badge-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  /* hero text */
+  .wlc-headline {
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    margin-bottom: 18px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .wlc-headline span {
+    background: linear-gradient(135deg, var(--accent) 0%, #00b8ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .wlc-sub {
+    font-size: 17px;
+    color: var(--text2);
+    line-height: 1.6;
+    max-width: 540px;
+    margin-bottom: 12px;
+    animation: fadeUp 0.6s 0.15s ease both;
+    font-weight: 400;
+  }
+
+  .wlc-greeting {
+    font-size: 13px;
+    color: var(--text3);
+    margin-bottom: 48px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  /* section label */
+  .wlc-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text3);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    animation: fadeUp 0.6s 0.25s ease both;
+  }
+
+  /* feature grid */
+  .wlc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .wlc-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.6s ease both;
+    text-align: left;
+  }
+
+  .wlc-card:nth-child(1) { animation-delay: 0.3s; }
+  .wlc-card:nth-child(2) { animation-delay: 0.35s; }
+  .wlc-card:nth-child(3) { animation-delay: 0.4s; }
+  .wlc-card:nth-child(4) { animation-delay: 0.45s; }
+  .wlc-card:nth-child(5) { animation-delay: 0.5s; }
+  .wlc-card:nth-child(6) { animation-delay: 0.55s; }
+
+  .wlc-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--card-color, rgba(0,229,160,0.06)) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .wlc-card:hover {
+    border-color: var(--card-border, rgba(0,229,160,0.4));
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  }
+
+  .wlc-card:hover::before { opacity: 1; }
+
+  .wlc-card-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .wlc-card-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .wlc-card-desc {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.55;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .wlc-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .wlc-tag {
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    font-family: var(--mono);
+  }
+
+  .wlc-card-arrow {
+    position: absolute;
+    top: 20px; right: 20px;
+    font-size: 18px;
+    color: var(--text3);
+    transition: all 0.2s;
+    z-index: 1;
+  }
+
+  .wlc-card:hover .wlc-card-arrow {
+    color: var(--text);
+    transform: translate(2px, -2px);
+  }
+
+  /* bottom bar */
+  .wlc-bottom {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    animation: fadeUp 0.6s 0.6s ease both;
+  }
+
+  .wlc-stats {
+    display: flex;
+    gap: 32px;
+  }
+
+  .wlc-stat { text-align: center; }
+  .wlc-stat-val { font-size: 20px; font-weight: 700; color: var(--accent); }
+  .wlc-stat-label { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+  .wlc-enter-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: var(--font);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: -0.2px;
+  }
+
+  .wlc-enter-btn:hover {
+    background: #00c988;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(0,229,160,0.3);
+  }
+
+  .wlc-enter-btn .arrow { font-size: 18px; transition: transform 0.2s; }
+  .wlc-enter-btn:hover .arrow { transform: translateX(4px); }
+
+  .wlc-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 32px 0 28px;
+  }
+
+  /* client name in welcome */
+  .wlc-client-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 48px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .wlc-client-avatar {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: rgba(0,229,160,0.15);
+    border: 1px solid rgba(0,229,160,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .wlc-client-info {}
+  .wlc-client-name { font-size: 13px; font-weight: 600; }
+  .wlc-client-role { font-size: 11px; color: var(--text3); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== WELCOME SCREEN ===== -->
+<div id="welcomeScreen">
+  <div class="wlc-inner">
+
+    <div class="wlc-badge">
+      <div class="wlc-badge-dot"></div>
+      Motor de Ventas Digital · Hecho para Perú
+    </div>
+
+    <div class="wlc-headline">Bienvenido a<br><span>VendeMás</span></div>
+    <div class="wlc-sub">Tu plataforma para vender más por WhatsApp e Instagram, sin perder ni un lead.</div>
+
+    <div class="wlc-client-row">
+      <div class="wlc-client-avatar">TV</div>
+      <div class="wlc-client-info">
+        <div class="wlc-client-name">Tienda Valeria</div>
+        <div class="wlc-client-role">Cuenta activa · Plan Growth</div>
+      </div>
+    </div>
+
+    <div class="wlc-section-label">¿Qué quieres hacer hoy?</div>
+
+    <div class="wlc-grid">
+
+      <div class="wlc-card" style="--card-color:rgba(0,229,160,0.06);--card-border:rgba(0,229,160,0.35)" onclick="enterApp('dashboard')">
+        <div class="wlc-card-arrow">↗</div>
+        <div class="wlc-card-icon" style="background:rgba(0,229,160,0.12)">📊</div>
+        <div class="wlc-card-title">Ver mi Dashboard</div>
+        <div class="wlc-card-desc">Revisa tus ventas del día, leads activos, tasa de conversión y qué canal te está trayendo más clientes.</div>
+        <div class="wlc-card-tags">
+          <span class="wlc-tag" style="background:rgba(0,229,160,0.1);color:var(--accent)">ventas</span>
+          <span class="wlc-tag" style="background:rgba(0,229,160,0.1);color:var(--accent)">métricas</span>
+          <span class="wlc-tag" style="background:rgba(0,229,160,0.1);color:var(--accent)">resumen</span>
+        </div>
+      </div>
+
+      <div class="wlc-card" style="--card-color:rgba(37,211,102,0.06);--card-border:rgba(37,211,102,0.35)" onclick="enterApp('inbox')">
+        <div class="wlc-card-arrow">↗</div>
+        <div class="wlc-card-icon" style="background:rgba(37,211,102,0.12)">💬</div>
+        <div class="wlc-card-title">Atender mensajes</div>
+        <div class="wlc-card-desc">Responde todos tus chats de WhatsApp e Instagram desde un solo lugar. Tienes 5 mensajes sin leer esperando.</div>
+        <div class="wlc-card-tags">
+          <span class="wlc-tag" style="background:rgba(37,211,102,0.1);color:#25d366">WhatsApp</span>
+          <span class="wlc-tag" style="background:rgba(225,48,108,0.1);color:#e1306c">Instagram</span>
+          <span class="wlc-tag" style="background:rgba(239,68,68,0.15);color:#f87171">5 sin leer</span>
+        </div>
+      </div>
+
+      <div class="wlc-card" style="--card-color:rgba(124,58,237,0.06);--card-border:rgba(124,58,237,0.35)" onclick="enterApp('crm')">
+        <div class="wlc-card-arrow">↗</div>
+        <div class="wlc-card-icon" style="background:rgba(124,58,237,0.12)">🎯</div>
+        <div class="wlc-card-title">Gestionar mis leads</div>
+        <div class="wlc-card-desc">Ve en qué etapa está cada cliente: nuevos, contactados, cotizados y los que ya pagaron. Todo en un tablero visual.</div>
+        <div class="wlc-card-tags">
+          <span class="wlc-tag" style="background:rgba(124,58,237,0.1);color:#a78bfa">pipeline</span>
+          <span class="wlc-tag" style="background:rgba(124,58,237,0.1);color:#a78bfa">CRM</span>
+          <span class="wlc-tag" style="background:rgba(124,58,237,0.1);color:#a78bfa">247 leads</span>
+        </div>
+      </div>
+
+      <div class="wlc-card" style="--card-color:rgba(59,130,246,0.06);--card-border:rgba(59,130,246,0.35)" onclick="enterApp('seguimientos')">
+        <div class="wlc-card-arrow">↗</div>
+        <div class="wlc-card-icon" style="background:rgba(59,130,246,0.12)">🔄</div>
+        <div class="wlc-card-title">Configurar seguimientos</div>
+        <div class="wlc-card-desc">Define los mensajes automáticos que se envían cuando un cliente no responde. Recupera ventas perdidas sin hacer nada.</div>
+        <div class="wlc-card-tags">
+          <span class="wlc-tag" style="background:rgba(59,130,246,0.1);color:#60a5fa">automático</span>
+          <span class="wlc-tag" style="background:rgba(59,130,246,0.1);color:#60a5fa">recuperación</span>
+          <span class="wlc-tag" style="background:rgba(0,229,160,0.1);color:var(--accent)">● activo</span>
+        </div>
+      </div>
+
+      <div class="wlc-card" style="--card-color:rgba(245,158,11,0.06);--card-border:rgba(245,158,11,0.35)" onclick="enterApp('promos')">
+        <div class="wlc-card-arrow">↗</div>
+        <div class="wlc-card-icon" style="background:rgba(245,158,11,0.12)">📣</div>
+        <div class="wlc-card-title">Lanzar promo o sorteo</div>
+        <div class="wlc-card-desc">Programa ofertas, descuentos y sorteos para enviarlos por WhatsApp o Instagram en el momento exacto que elijas.</div>
+        <div class="wlc-card-tags">
+          <span class="wlc-tag" style="background:rgba(245,158,11,0.1);color:#fbbf24">ofertas</span>
+          <span class="wlc-tag" style="background:rgba(245,158,11,0.1);color:#fbbf24">sorteos</span>
+          <span class="wlc-tag" style="background:rgba(245,158,11,0.1);color:#fbbf24">programado</span>
+        </div>
+      </div>
+
+      <div class="wlc-card" style="--card-color:rgba(239,68,68,0.06);--card-border:rgba(239,68,68,0.35)" onclick="enterApp('cobro')">
+        <div class="wlc-card-arrow">↗</div>
+        <div class="wlc-card-icon" style="background:rgba(239,68,68,0.12)">💳</div>
+        <div class="wlc-card-title">Cobrar a un cliente</div>
+        <div class="wlc-card-desc">Genera un cobro por Yape, link de pago o transferencia y mándaselo directamente al cliente por el chat.</div>
+        <div class="wlc-card-tags">
+          <span class="wlc-tag" style="background:rgba(239,68,68,0.1);color:#f87171">Yape</span>
+          <span class="wlc-tag" style="background:rgba(239,68,68,0.1);color:#f87171">Culqi</span>
+          <span class="wlc-tag" style="background:rgba(239,68,68,0.1);color:#f87171">link de pago</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="wlc-divider"></div>
+
+    <div class="wlc-bottom">
+      <div class="wlc-stats">
+        <div class="wlc-stat">
+          <div class="wlc-stat-val">S/34,820</div>
+          <div class="wlc-stat-label">Ventas este mes</div>
+        </div>
+        <div class="wlc-stat">
+          <div class="wlc-stat-val">247</div>
+          <div class="wlc-stat-label">Leads activos</div>
+        </div>
+        <div class="wlc-stat">
+          <div class="wlc-stat-val">23%</div>
+          <div class="wlc-stat-label">Conversión</div>
+        </div>
+        <div class="wlc-stat">
+          <div class="wlc-stat-val">4m</div>
+          <div class="wlc-stat-label">Respuesta prom.</div>
+        </div>
+      </div>
+      <button class="wlc-enter-btn" onclick="enterApp('dashboard')">
+        Ir al panel completo <span class="arrow">→</span>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-mark">
+      <div class="logo-icon">⚡</div>
+      <div>
+        <div class="logo-text">VendeMás</div>
+        <div class="logo-sub">Motor de Ventas Digital</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-label">Principal</div>
+    <div class="nav-item" onclick="goHome()">
+      <span class="icon">🏠</span> Inicio
+    </div>
+    <div class="nav-item" data-view="dashboard" onclick="showView('dashboard', this)">
+      <span class="icon">📊</span> Dashboard
+    </div>
+    <div class="nav-item" data-view="inbox" onclick="showView('inbox', this)">
+      <span class="icon">💬</span> Bandeja
+      <span class="badge">5</span>
+    </div>
+    <div class="nav-item" data-view="crm" onclick="showView('crm', this)">
+      <span class="icon">🎯</span> CRM / Pipeline
+    </div>
+
+    <div class="nav-label" style="margin-top:8px">Automatización</div>
+    <div class="nav-item" data-view="seguimientos" onclick="showView('seguimientos', this)">
+      <span class="icon">🔄</span> Seguimientos
+      <span class="badge green">ON</span>
+    </div>
+    <div class="nav-item" data-view="promos" onclick="showView('promos', this)">
+      <span class="icon">📣</span> Promos & Sorteos
+    </div>
+    <div class="nav-item" onclick="openCobro()">
+      <span class="icon">💳</span> Cobros
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="client-selector">
+      <div class="client-label">CLIENTE ACTIVO</div>
+      <div class="client-name">
+        Tienda Valeria
+        <span>▾</span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div>
+      <div class="page-title" id="pageTitle">Dashboard</div>
+      <div class="page-sub" id="pageSub">Resumen de ventas · Hoy, 24 Abr 2026</div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-secondary btn-sm" onclick="notify('📤 Reporte exportado como PDF')">Exportar reporte</button>
+      <button class="btn btn-primary btn-sm" onclick="openCobro()">+ Nuevo cobro</button>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- DASHBOARD VIEW -->
+    <div class="view" id="view-dashboard">
+      <div class="metrics-grid">
+        <div class="metric-card" style="--accent-color: var(--accent)">
+          <div class="metric-icon">💰</div>
+          <div class="metric-label">Ventas del mes</div>
+          <div class="metric-value">S/34,820</div>
+          <div class="metric-change">↑ 18% vs mes anterior</div>
+        </div>
+        <div class="metric-card" style="--accent-color: #7c3aed">
+          <div class="metric-icon">👥</div>
+          <div class="metric-label">Leads recibidos</div>
+          <div class="metric-value">247</div>
+          <div class="metric-change">↑ 32% este mes</div>
+        </div>
+        <div class="metric-card" style="--accent-color: var(--accent3)">
+          <div class="metric-icon">🎯</div>
+          <div class="metric-label">Tasa de conversión</div>
+          <div class="metric-value">23%</div>
+          <div class="metric-change">↑ 4pts vs mes anterior</div>
+        </div>
+        <div class="metric-card" style="--accent-color: var(--accent4)">
+          <div class="metric-icon">⏱️</div>
+          <div class="metric-label">T° respuesta prom.</div>
+          <div class="metric-value">4m</div>
+          <div class="metric-change down">↓ Mejoró de 18m</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <!-- CHART -->
+          <div class="card">
+            <div class="card-title">
+              Ventas por día (esta semana)
+              <span class="tag tag-green">WhatsApp + Instagram</span>
+            </div>
+            <div class="chart-bars">
+              <div class="bar-wrap"><div class="bar" style="height:45px" title="S/3,200"></div><div class="bar-label">Lun</div></div>
+              <div class="bar-wrap"><div class="bar" style="height:62px" title="S/4,400"></div><div class="bar-label">Mar</div></div>
+              <div class="bar-wrap"><div class="bar" style="height:38px" title="S/2,700"></div><div class="bar-label">Mié</div></div>
+              <div class="bar-wrap"><div class="bar accent" style="height:88px" title="S/6,200"></div><div class="bar-label">Jue</div></div>
+              <div class="bar-wrap"><div class="bar" style="height:72px" title="S/5,100"></div><div class="bar-label">Vie</div></div>
+              <div class="bar-wrap"><div class="bar" style="height:54px" title="S/3,820"></div><div class="bar-label">Sáb</div></div>
+              <div class="bar-wrap"><div class="bar" style="height:20px" title="S/1,400"></div><div class="bar-label">Dom</div></div>
+            </div>
+            <div class="flex" style="gap:16px;margin-top:8px">
+              <span class="text-sm text-muted">Total semana: <strong class="text-accent">S/26,420</strong></span>
+              <span class="text-sm text-muted">Mejor día: <strong style="color:var(--accent3)">Jueves</strong></span>
+              <span class="text-sm text-muted">Canal top: <strong style="color:var(--whatsapp)">WhatsApp (68%)</strong></span>
+            </div>
+          </div>
+
+          <!-- LEADS RECIENTES -->
+          <div class="card">
+            <div class="card-title">Leads recientes</div>
+            <div class="pipeline-row">
+              <div class="channel-dot ch-wa"></div>
+              <div class="avatar" style="background:rgba(0,229,160,0.15);color:var(--accent)">MC</div>
+              <div class="lead-info">
+                <div class="lead-name">María C.</div>
+                <div class="lead-product">Zapatillas talla 38 — 2 pares</div>
+              </div>
+              <div class="status-pill s-cotizado">Cotizado</div>
+            </div>
+            <div class="pipeline-row">
+              <div class="channel-dot ch-ig"></div>
+              <div class="avatar" style="background:rgba(124,58,237,0.15);color:#a78bfa">RP</div>
+              <div class="lead-info">
+                <div class="lead-name">Rafael P.</div>
+                <div class="lead-product">Blusa blanca temporada</div>
+              </div>
+              <div class="status-pill s-pago">Pagó ✓</div>
+            </div>
+            <div class="pipeline-row">
+              <div class="channel-dot ch-wa"></div>
+              <div class="avatar" style="background:rgba(239,68,68,0.15);color:#f87171">KL</div>
+              <div class="lead-info">
+                <div class="lead-name">Karla L.</div>
+                <div class="lead-product">Vestido primavera S/180</div>
+              </div>
+              <div class="status-pill s-nuevo">Nuevo</div>
+            </div>
+            <div class="pipeline-row">
+              <div class="channel-dot ch-wa"></div>
+              <div class="avatar" style="background:rgba(245,158,11,0.15);color:var(--accent3)">JM</div>
+              <div class="lead-info">
+                <div class="lead-name">Jorge M.</div>
+                <div class="lead-product">Consulta sobre descuento</div>
+              </div>
+              <div class="status-pill s-contactado">Contactado</div>
+            </div>
+            <div class="pipeline-row">
+              <div class="channel-dot ch-ig"></div>
+              <div class="avatar" style="background:rgba(59,130,246,0.15);color:#60a5fa">SP</div>
+              <div class="lead-info">
+                <div class="lead-name">Sandra P.</div>
+                <div class="lead-product">Pack regalo + envoltura</div>
+              </div>
+              <div class="status-pill s-perdido">Sin respuesta</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <!-- ACTIVITY -->
+          <div class="card">
+            <div class="card-title">Actividad reciente</div>
+            <div class="activity-item">
+              <div class="activity-dot" style="background:var(--accent)"></div>
+              <div>
+                <div class="activity-text"><strong>Rafael P.</strong> completó el pago por S/180 vía Yape</div>
+                <div class="activity-time">hace 12 min</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot" style="background:var(--accent2)"></div>
+              <div>
+                <div class="activity-text">🤖 Bot envió seguimiento a <strong>3 leads</strong> sin respuesta</div>
+                <div class="activity-time">hace 38 min</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot" style="background:var(--accent3)"></div>
+              <div>
+                <div class="activity-text"><strong>Oferta de verano</strong> enviada a 124 contactos</div>
+                <div class="activity-time">hace 2 hrs</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot" style="background:var(--whatsapp)"></div>
+              <div>
+                <div class="activity-text"><strong>Karla L.</strong> escribió por primera vez desde Instagram</div>
+                <div class="activity-time">hace 3 hrs</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CANALES -->
+          <div class="card">
+            <div class="card-title">Canales conectados</div>
+            <div class="metric-mini">
+              <span class="metric-mini-label">🟢 WhatsApp Business</span>
+              <span class="metric-mini-val text-accent">Activo</span>
+            </div>
+            <div class="metric-mini">
+              <span class="metric-mini-label">📸 Instagram DM</span>
+              <span class="metric-mini-val text-accent">Activo</span>
+            </div>
+            <div class="metric-mini">
+              <span class="metric-mini-label">💳 Yape</span>
+              <span class="metric-mini-val text-accent">Activo</span>
+            </div>
+            <div class="metric-mini">
+              <span class="metric-mini-label">🔗 Link de pago Culqi</span>
+              <span class="metric-mini-val" style="color:var(--accent3)">Pendiente</span>
+            </div>
+            <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:12px" onclick="notify('⚙️ Abriendo configuración de canales...')">+ Agregar canal</button>
+          </div>
+
+          <!-- SEGUIMIENTOS ACTIVOS -->
+          <div class="card">
+            <div class="card-title">Motor de seguimiento</div>
+            <div class="flex items-center gap-8 mb-16" style="margin-bottom:12px">
+              <span class="text-sm text-muted">Recuperación automática</span>
+              <button class="toggle on" onclick="this.classList.toggle('on'); notify(this.classList.contains('on') ? '✅ Seguimiento activado' : '⏸️ Seguimiento pausado')"></button>
+            </div>
+            <div class="metric-mini">
+              <span class="metric-mini-label">Mensajes enviados hoy</span>
+              <span class="metric-mini-val">18</span>
+            </div>
+            <div class="metric-mini">
+              <span class="metric-mini-label">Ventas recuperadas</span>
+              <span class="metric-mini-val text-accent">4 este mes</span>
+            </div>
+            <div class="metric-mini">
+              <span class="metric-mini-label">Tasa de respuesta</span>
+              <span class="metric-mini-val">34%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INBOX VIEW -->
+    <div class="view" id="view-inbox">
+      <div class="inbox-layout">
+        <!-- LIST -->
+        <div class="inbox-list">
+          <div class="inbox-search">
+            <input class="search-input" type="text" placeholder="🔍 Buscar conversación...">
+          </div>
+          <div class="inbox-filters">
+            <button class="filter-chip active">Todos</button>
+            <button class="filter-chip" onclick="this.parentNode.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));this.classList.add('active')">WA</button>
+            <button class="filter-chip" onclick="this.parentNode.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));this.classList.add('active')">IG</button>
+            <button class="filter-chip" onclick="this.parentNode.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));this.classList.add('active')">Sin leer</button>
+          </div>
+          <div class="conv-list">
+            <div class="conv-item active" onclick="selectConv(this, 'Karla L.', 'WhatsApp', '#f87171')">
+              <div class="conv-header">
+                <div class="conv-name"><span style="color:var(--whatsapp);font-size:13px">●</span> Karla L.</div>
+                <div class="conv-time">hace 3 min</div>
+              </div>
+              <div class="conv-preview">Hola! quería saber el precio del...</div>
+              <div class="conv-meta"><span class="tag tag-amber">WhatsApp</span><span class="status-pill s-nuevo" style="font-size:10px;padding:2px 7px">Nuevo</span></div>
+              <div class="unread-dot"></div>
+            </div>
+            <div class="conv-item" onclick="selectConv(this, 'María C.', 'Instagram', '#a78bfa')">
+              <div class="conv-header">
+                <div class="conv-name"><span style="color:var(--instagram);font-size:13px">●</span> María C.</div>
+                <div class="conv-time">hace 22 min</div>
+              </div>
+              <div class="conv-preview">¿Tienen talla 38 en el modelo nuevo?</div>
+              <div class="conv-meta"><span class="tag tag-purple">Instagram</span><span class="status-pill s-cotizado" style="font-size:10px;padding:2px 7px">Cotizado</span></div>
+            </div>
+            <div class="conv-item" onclick="selectConv(this, 'Jorge M.', 'WhatsApp', '#fbbf24')">
+              <div class="conv-header">
+                <div class="conv-name"><span style="color:var(--whatsapp);font-size:13px">●</span> Jorge M.</div>
+                <div class="conv-time">hace 1 hr</div>
+              </div>
+              <div class="conv-preview">Perfecto, entonces me confirmas el descuento?</div>
+              <div class="conv-meta"><span class="tag tag-amber">WhatsApp</span><span class="status-pill s-contactado" style="font-size:10px;padding:2px 7px">Contactado</span></div>
+              <div class="unread-dot"></div>
+            </div>
+            <div class="conv-item" onclick="selectConv(this, 'Sandra P.', 'Instagram', '#60a5fa')">
+              <div class="conv-header">
+                <div class="conv-name"><span style="color:var(--instagram);font-size:13px">●</span> Sandra P.</div>
+                <div class="conv-time">hace 3 hrs</div>
+              </div>
+              <div class="conv-preview">🤖 Bot: Hola Sandra, ¿pudimos ayudarte?</div>
+              <div class="conv-meta"><span class="tag tag-purple">Instagram</span><span class="status-pill s-perdido" style="font-size:10px;padding:2px 7px">Sin resp.</span></div>
+            </div>
+            <div class="conv-item" onclick="selectConv(this, 'Rafael P.', 'WhatsApp', '#4ade80')">
+              <div class="conv-header">
+                <div class="conv-name"><span style="color:var(--whatsapp);font-size:13px">●</span> Rafael P.</div>
+                <div class="conv-time">hace 5 hrs</div>
+              </div>
+              <div class="conv-preview">Listo, te mando el Yape ahorita 🙌</div>
+              <div class="conv-meta"><span class="tag tag-green">WhatsApp</span><span class="status-pill s-pago" style="font-size:10px;padding:2px 7px">Pagó ✓</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHAT -->
+        <div class="chat-area">
+          <div class="chat-header">
+            <div class="avatar" style="background:rgba(239,68,68,0.15);color:#f87171;width:38px;height:38px;font-size:14px" id="chatAvatar">KL</div>
+            <div>
+              <div class="lead-name" id="chatName">Karla L.</div>
+              <div class="chat-status" id="chatChannel">● WhatsApp · En línea</div>
+            </div>
+            <div class="chat-actions">
+              <button class="btn btn-ghost btn-sm" onclick="notify('📋 Lead guardado en CRM')">Guardar lead</button>
+              <button class="btn btn-secondary btn-sm" onclick="openCobro()">💳 Cobrar</button>
+              <select class="form-select btn-sm" style="width:auto;padding:6px 10px" onchange="notify('✅ Estado actualizado a: '+this.value)">
+                <option>Nuevo</option>
+                <option>Contactado</option>
+                <option>Cotizado</option>
+                <option>Pagó</option>
+                <option>Perdido</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="quick-replies">
+            <span style="font-size:11px;color:var(--text3);margin-right:4px">Respuestas rápidas:</span>
+            <button class="qr-chip" onclick="sendMsg('¡Hola! 👋 Gracias por escribirnos. ¿En qué podemos ayudarte hoy?')">/saludo</button>
+            <button class="qr-chip" onclick="sendMsg('Los precios de nuestra colección van desde S/80 hasta S/250. ¿Qué producto te interesa?')">/precio</button>
+            <button class="qr-chip" onclick="sendMsg('Puedes pagar por Yape al 987-654-321 o te enviamos un link de pago. ¿Cuál prefieres? 💳')">/cobro</button>
+            <button class="qr-chip" onclick="sendMsg('Enviamos a todo Lima en 24-48hrs por S/8. Provincias también disponible 📦')">/delivery</button>
+            <button class="qr-chip" onclick="sendMsg('¡Gracias por tu compra! 🎉 Te avisamos cuando tu pedido esté en camino.')">/gracias</button>
+          </div>
+
+          <div class="chat-messages" id="chatMessages">
+            <div class="msg in">
+              <div class="msg-bubble">Hola! vi sus stories y me gustó el vestido rosado 👀 ¿Cuánto cuesta?</div>
+              <div class="msg-time">10:32 am</div>
+            </div>
+            <div class="msg out">
+              <div class="msg-bubble">¡Hola Karla! 😊 Qué bueno que te gustó. El vestido rosado de nuestra colección primavera está a S/180. Tenemos tallas S, M y L disponibles. ¿Cuál sería tu talla?</div>
+              <div class="msg-time">10:34 am ✓✓</div>
+            </div>
+            <div class="msg in">
+              <div class="msg-bubble">Soy M! Y lo tienen en otro color también?</div>
+              <div class="msg-time">10:35 am</div>
+            </div>
+            <div class="msg out">
+              <div class="msg-bubble">¡Sí! También está en azul marino y verde oliva 🌿 ¿Te mando fotitos de los tres colores?</div>
+              <div class="msg-time">10:36 am ✓✓</div>
+            </div>
+            <div class="msg in">
+              <div class="msg-bubble">Siii porfavor! y hacen delivery?</div>
+              <div class="msg-time">10:38 am</div>
+            </div>
+            <div class="msg-auto">🤖 Recordatorio automático programado si no responde en 2 hrs</div>
+          </div>
+
+          <div class="chat-input-area">
+            <textarea class="chat-input" id="msgInput" placeholder="Escribe un mensaje..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"></textarea>
+            <button class="btn btn-primary" onclick="sendMsg()" style="height:42px;padding:0 16px">Enviar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CRM VIEW -->
+    <div class="view" id="view-crm">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Pipeline de Ventas</div>
+          <div class="section-sub">247 leads este mes · S/34,820 en pipeline</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="notify('➕ Formulario para agregar lead manual')">+ Agregar lead</button>
+      </div>
+
+      <div class="kanban">
+        <!-- NUEVO -->
+        <div class="kanban-col">
+          <div class="kanban-header">
+            <div class="kanban-title" style="color:#a78bfa">
+              <span>●</span> Nuevo
+              <div class="col-count">6</div>
+            </div>
+          </div>
+          <div class="kanban-cards">
+            <div class="kcard" onclick="notify('👤 Abriendo perfil de lead...')">
+              <div class="kcard-header">
+                <div class="kcard-name">Karla López</div>
+                <div class="channel-dot ch-wa"></div>
+              </div>
+              <div class="kcard-product">Vestido rosado talla M</div>
+              <div class="kcard-value">S/180</div>
+              <div class="kcard-meta">
+                <span class="kcard-time">hace 3 min</span>
+                <button class="btn btn-ghost btn-sm" style="margin-left:auto;font-size:10px" onclick="event.stopPropagation();notify('✅ Movido a Contactado')">Contactar →</button>
+              </div>
+            </div>
+            <div class="kcard" onclick="notify('👤 Abriendo perfil de lead...')">
+              <div class="kcard-header">
+                <div class="kcard-name">Pedro Huamán</div>
+                <div class="channel-dot ch-ig"></div>
+              </div>
+              <div class="kcard-product">Polo oversize + short</div>
+              <div class="kcard-value">S/120</div>
+              <div class="kcard-meta">
+                <span class="kcard-time">hace 28 min</span>
+                <button class="btn btn-ghost btn-sm" style="margin-left:auto;font-size:10px" onclick="event.stopPropagation();notify('✅ Movido a Contactado')">Contactar →</button>
+              </div>
+            </div>
+            <div class="kcard" onclick="notify('👤 Abriendo perfil de lead...')">
+              <div class="kcard-header">
+                <div class="kcard-name">Lucía Ramos</div>
+                <div class="channel-dot ch-wa"></div>
+              </div>
+              <div class="kcard-product">Consulta catálogo nuevo</div>
+              <div class="kcard-value">—</div>
+              <div class="kcard-meta">
+                <span class="kcard-time">hace 45 min</span>
+                <button class="btn btn-ghost btn-sm" style="margin-left:auto;font-size:10px" onclick="event.stopPropagation();notify('✅ Movido a Contactado')">Contactar →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTACTADO -->
+        <div class="kanban-col">
+          <div class="kanban-header">
+            <div class="kanban-title" style="color:#fbbf24">
+              <span>●</span> Contactado
+              <div class="col-count">4</div>
+            </div>
+          </div>
+          <div class="kanban-cards">
+            <div class="kcard" onclick="notify('👤 Abriendo perfil de lead...')">
+              <div class="kcard-header">
+                <div class="kcard-name">Jorge Medina</div>
+                <div class="channel-dot ch-wa"></div>
+              </div>
+              <div class="kcard-product">Jean pitillo talla 32</div>
+              <div class="kcard-value">S/95</div>
+              <div class="kcard-meta">
+                <span class="kcard-time">hace 1 hr</span>
+                <button class="btn btn-ghost btn-sm" style="margin-left:auto;font-size:10px" onclick="event.stopPropagation();notify('📋 Movido a Cotizado')">Cotizar →</button>
+              </div>
+            </div>
+            <div class="kcard" onclick="notify('👤 Abriendo perfil de lead...')">
+              <div class="kcard-header">
+                <div class="kcard-name">Ana Flores</div>
+                <div class="channel-dot ch-ig"></div>
+              </div>
+              <div class="kcard-product">Pack 3 polos básicos</div>
+              <div class="kcard-value">S/150</div>
+              <div class="kcard-meta">
+                <span class="kcard-time">hace 2 hrs</span>
+                <button class="btn btn-ghost btn-sm" style="margin-left:auto;font-size:10px" onclick="event.stopPropagation();notify('📋 Movido a Cotizado')">Cotizar →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COTIZADO -->
+        <div class="kanban-col">
+          <div class="kanban-header">
+            <div class="kanban-title" style="color:#60a5fa">
+              <span>●</span> Cotizado
+              <div class="col-count">5</div>
+            </div>
+          </div>
+          <div class="kanban-cards">
+            <div class="kcard" onclick="notify('👤 Abriendo perfil de lead...')">
+              <div class="kcard-header">
+                <div class="kcard-name">María Conde</div>
+                <div class="channel-dot ch-ig"></div>
+              </div>
+              <div class="kcard-product">Zapatillas talla 38 · 2 pares</div>
+              <div class="kcard-value">S/260</div>
+              <div class="kcard-meta">
+                <span class="kcard-time">hace 22 min</span>
+                <button class="btn btn-primary btn-sm" style="margin-left:auto;font-size:10px" onclick="event.stopPropagation();openCobro()">💳 Cobrar</button>
+              </div>
+            </div>
+            <div class="kcard" onclick="notify('👤 Abriendo perfil de lead...')">
+              <div class="kcard-header">
+                <div class="kcard-name">Carlos Pinto</div>
+                <div class="channel-dot ch-wa"></div>
+              </div>
+              <div class="kcard-product">Blazer azul talla L</div>
+              <div class="kcard-value">S/220</div>
+              <div class="kcard-meta">
+                <span class="kcard-time">hace 4 hrs</span>
+                <button class="btn btn-primary btn-sm" style="margin-left:auto;font-size:10px" onclick="event.stopPropagation();openCobro()">💳 Cobrar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGÓ -->
+        <div class="kanban-col">
+          <div class="kanban-header">
+            <div class="kanban-title" style="color:var(--accent)">
+              <span>●</span> Pagó ✓
+              <div class="col-count">8</div>
+            </div>
+          </div>
+          <div class="kanban-cards">
+            <div class="kcard" onclick="notify('🧾 Ver detalle de venta')">
+              <div class="kcard-header">
+                <div class="kcard-name">Rafael Peña</div>
+                <div class="channel-dot ch-wa"></div>
+              </div>
+              <div class="kcard-product">Blusa blanca temporada</div>
+              <div class="kcard-value" style="color:var(--accent)">S/180 · Yape ✓</div>
+              <div class="kcard-meta">
+                <span class="kcard-time">hace 5 hrs</span>
+                <span class="tag tag-green">Enviado</span>
+              </div>
+            </div>
+            <div class="kcard" onclick="notify('🧾 Ver detalle de venta')">
+              <div class="kcard-header">
+                <div class="kcard-name">Diana Torres</div>
+                <div class="channel-dot ch-ig"></div>
+              </div>
+              <div class="kcard-product">Set verano completo</div>
+              <div class="kcard-value" style="color:var(--accent)">S/340 · Link ✓</div>
+              <div class="kcard-meta">
+                <span class="kcard-time">ayer</span>
+                <span class="tag tag-green">Enviado</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PERDIDO -->
+        <div class="kanban-col">
+          <div class="kanban-header">
+            <div class="kanban-title" style="color:#f87171">
+              <span>●</span> Sin respuesta
+              <div class="col-count">3</div>
+            </div>
+          </div>
+          <div class="kanban-cards">
+            <div class="kcard" onclick="notify('🔄 Programando reactivación...')">
+              <div class="kcard-header">
+                <div class="kcard-name">Sandra Paredes</div>
+                <div class="channel-dot ch-ig"></div>
+              </div>
+              <div class="kcard-product">Pack regalo navideño</div>
+              <div class="kcard-value">S/120</div>
+              <div class="kcard-meta">
+                <span class="kcard-time">hace 3 hrs</span>
+                <button class="btn btn-ghost btn-sm" style="margin-left:auto;font-size:10px" onclick="event.stopPropagation();notify('🤖 Reactivación programada para 6pm')">Reactivar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEGUIMIENTOS VIEW -->
+    <div class="view" id="view-seguimientos">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Motor de Seguimiento Automático</div>
+          <div class="section-sub">Mensajes que se envían solos cuando un lead no responde</div>
+        </div>
+        <div class="flex gap-8">
+          <div class="flex items-center gap-8">
+            <span class="text-sm text-muted">Motor activo</span>
+            <button class="toggle on" onclick="this.classList.toggle('on');notify(this.classList.contains('on')?'✅ Motor activado':'⏸️ Motor pausado')"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="seg-layout">
+        <!-- FLOW BUILDER -->
+        <div class="flow-builder">
+          <div class="card-title" style="margin-bottom:20px">Flujo de recuperación configurado</div>
+
+          <div class="flow-step">
+            <div class="step-icon" style="background:rgba(124,58,237,0.15)">💬</div>
+            <div class="step-body">
+              <div class="step-trigger">TRIGGER — Lead escribe por primera vez</div>
+              <div class="step-message">Lead entra al pipeline en estado <strong>"Nuevo"</strong>. Se registra en el CRM automáticamente.</div>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="step-icon" style="background:rgba(245,158,11,0.15)">⏱️</div>
+            <div class="step-body">
+              <div class="step-trigger">ESPERA — Si no se responde en 2 horas</div>
+              <div class="step-message" contenteditable="true" onclick="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='';notify('💾 Mensaje guardado')">
+                Hola [nombre] 👋 Vi que nos escribiste hace un momento. ¿Pudimos ayudarte con lo que buscabas? Seguimos por aquí 😊
+              </div>
+              <div class="step-delay">⏰ Espera: 2 horas después del primer mensaje · <button class="btn btn-ghost btn-sm" onclick="notify('⚙️ Abriendo configuración de tiempo')">Cambiar tiempo</button></div>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="step-icon" style="background:rgba(59,130,246,0.15)">🔔</div>
+            <div class="step-body">
+              <div class="step-trigger">SEGUIMIENTO 2 — Si aún no responde a las 24 hrs</div>
+              <div class="step-message" contenteditable="true" onclick="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='';notify('💾 Mensaje guardado')">
+                ¡Hola [nombre]! 🌟 Tenemos una oferta especial solo por hoy: 10% de descuento en tu primer pedido. ¿Te animas? Escríbenos y te contamos más 💫
+              </div>
+              <div class="step-delay">⏰ Espera: 24 horas · <button class="btn btn-ghost btn-sm" onclick="notify('⚙️ Abriendo configuración de tiempo')">Cambiar tiempo</button></div>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="step-icon" style="background:rgba(239,68,68,0.15)">📦</div>
+            <div class="step-body">
+              <div class="step-trigger">CIERRE — A las 48 hrs sin respuesta</div>
+              <div class="step-message" contenteditable="true" onclick="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='';notify('💾 Mensaje guardado')">
+                Hola [nombre], guardamos tus favoritos por si cambias de idea 💛 Cuando quieras seguimos. ¡Que tengas lindo día!
+              </div>
+              <div class="step-delay">⏰ Estado cambia a "Sin respuesta" automáticamente</div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" style="margin-top:8px;width:100%" onclick="notify('💾 Flujo guardado y activado correctamente')">Guardar flujo</button>
+        </div>
+
+        <!-- STATS -->
+        <div class="seg-stats">
+          <div class="seg-stat-card">
+            <div class="card-title">Resultados este mes</div>
+            <div class="metric-mini">
+              <span class="metric-mini-label">Seguimientos enviados</span>
+              <span class="metric-mini-val">142</span>
+            </div>
+            <div class="metric-mini">
+              <span class="metric-mini-label">Respondieron</span>
+              <span class="metric-mini-val">48 (34%)</span>
+            </div>
+            <div class="metric-mini">
+              <span class="metric-mini-label">Compraron después</span>
+              <span class="metric-mini-val text-accent">12 ventas</span>
+            </div>
+            <div class="metric-mini">
+              <span class="metric-mini-label">Ingresos recuperados</span>
+              <span class="metric-mini-val text-accent">S/2,340</span>
+            </div>
+            <hr class="divider">
+            <div class="text-sm" style="color:var(--text2);line-height:1.6">
+              💡 A este ritmo, <strong style="color:var(--accent)">recuperas S/28,000 al año</strong> en ventas que hubieras perdido sin el motor.
+            </div>
+          </div>
+
+          <div class="seg-stat-card">
+            <div class="card-title">Configuración de canales</div>
+            <div class="metric-mini">
+              <span class="metric-mini-label">Enviar por WhatsApp</span>
+              <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+            </div>
+            <div class="metric-mini">
+              <span class="metric-mini-label">Enviar por Instagram</span>
+              <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+            </div>
+            <div class="metric-mini">
+              <span class="metric-mini-label">Solo en horario laboral</span>
+              <button class="toggle" onclick="this.classList.toggle('on')"></button>
+            </div>
+            <div class="metric-mini">
+              <span class="metric-mini-label">No enviar fines de semana</span>
+              <button class="toggle" onclick="this.classList.toggle('on')"></button>
+            </div>
+          </div>
+
+          <div class="seg-stat-card">
+            <div class="card-title">Variables disponibles</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">
+              <span class="tag tag-green">[nombre]</span>
+              <span class="tag tag-green">[producto]</span>
+              <span class="tag tag-green">[precio]</span>
+              <span class="tag tag-purple">[tienda]</span>
+              <span class="tag tag-purple">[canal]</span>
+              <span class="tag tag-amber">[descuento]</span>
+            </div>
+            <div class="text-sm text-muted" style="margin-top:10px;line-height:1.5">Haz clic en cualquier variable para copiarla y pegarla en tu mensaje.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROMOS VIEW -->
+    <div class="view" id="view-promos">
+      <div class="promos-layout">
+        <div>
+          <div class="section-header">
+            <div>
+              <div class="section-title">Promociones & Sorteos</div>
+              <div class="section-sub">Programados y enviados por WhatsApp e Instagram</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="notify('➕ Crear nueva promoción')">+ Nueva promo</button>
+          </div>
+
+          <div class="promo-list">
+            <div class="promo-card">
+              <div class="promo-type" style="background:rgba(239,68,68,0.15)">🔥</div>
+              <div class="promo-info">
+                <div class="promo-title">Oferta de fin de semana — 20% OFF</div>
+                <div class="promo-meta">WhatsApp · 124 contactos · Imagen + texto</div>
+                <div class="promo-schedule">📅 Todos los viernes a las 6:00 PM · Recurrente</div>
+              </div>
+              <div class="promo-status-badge ps-active">● Activa</div>
+            </div>
+
+            <div class="promo-card">
+              <div class="promo-type" style="background:rgba(245,158,11,0.15)">🎁</div>
+              <div class="promo-info">
+                <div class="promo-title">Sorteo — 1 outfit completo gratis</div>
+                <div class="promo-meta">Instagram + WhatsApp · 89 participantes</div>
+                <div class="promo-schedule">📅 Resultado el Domingo 26 Abr a las 8:00 PM</div>
+              </div>
+              <div class="promo-status-badge ps-programado">● En curso</div>
+            </div>
+
+            <div class="promo-card">
+              <div class="promo-type" style="background:rgba(0,229,160,0.1)">⚡</div>
+              <div class="promo-info">
+                <div class="promo-title">Flash Sale — Colección verano 30% OFF</div>
+                <div class="promo-meta">WhatsApp · 200 contactos · Solo 4 horas</div>
+                <div class="promo-schedule">📅 Programado para el Sábado 25 Abr a las 12:00 PM</div>
+              </div>
+              <div class="promo-status-badge ps-programado">● Programado</div>
+            </div>
+
+            <div class="promo-card" style="opacity:0.6">
+              <div class="promo-type" style="background:var(--surface2)">📦</div>
+              <div class="promo-info">
+                <div class="promo-title">Temporada de otoño — Nueva colección</div>
+                <div class="promo-meta">WhatsApp · 118 contactos · Enviado hace 2 semanas</div>
+                <div class="promo-schedule">📊 Tasa de respuesta: 28% · 14 ventas generadas</div>
+              </div>
+              <div class="promo-status-badge ps-draft">Finalizado</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CREATOR -->
+        <div class="card" style="height:fit-content">
+          <div class="card-title">Crear promoción rápida</div>
+
+          <div class="form-group">
+            <label class="form-label">Tipo</label>
+            <select class="form-select" onchange="notify('📋 Tipo seleccionado: '+this.value)">
+              <option>🔥 Oferta / Descuento</option>
+              <option>🎁 Sorteo</option>
+              <option>⚡ Flash Sale</option>
+              <option>📣 Anuncio de colección</option>
+              <option>💌 Mensaje personalizado</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Mensaje</label>
+            <textarea class="form-textarea" placeholder="🔥 OFERTA DE FIN DE SEMANA&#10;20% de descuento en toda la colección. Solo hasta el domingo. Escríbenos ahora 👇"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Enviar a</label>
+            <select class="form-select">
+              <option>Todos los contactos (124)</option>
+              <option>Solo WhatsApp (89)</option>
+              <option>Solo Instagram (35)</option>
+              <option>Clientes que compraron antes</option>
+              <option>Leads sin convertir</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Fecha y hora</label>
+            <input class="form-input" type="datetime-local" style="color-scheme:dark">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">¿Es recurrente?</label>
+            <div class="flex items-center gap-8">
+              <button class="toggle" id="recurToggle" onclick="this.classList.toggle('on');document.getElementById('recurConfig').style.display=this.classList.contains('on')?'block':'none'"></button>
+              <span class="text-sm text-muted">Repetir automáticamente</span>
+            </div>
+            <div id="recurConfig" style="display:none;margin-top:10px">
+              <select class="form-select">
+                <option>Cada semana</option>
+                <option>Cada 2 semanas</option>
+                <option>Cada mes</option>
+                <option>Personalizado</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%" onclick="notify('📣 Promoción programada exitosamente!')">Programar envío</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- COBRO MODAL -->
+<div class="modal-overlay" id="cobroModal">
+  <div class="modal">
+    <div class="modal-title">💳 Generar cobro</div>
+    <div class="modal-sub">Elige cómo quieres cobrarle a tu cliente</div>
+
+    <div class="payment-options">
+      <div class="pay-option selected" onclick="selectPay(this)">
+        <div class="pay-icon">📱</div>
+        <div class="pay-name">Yape</div>
+        <div class="pay-desc">Transferencia directa</div>
+      </div>
+      <div class="pay-option" onclick="selectPay(this)">
+        <div class="pay-icon">🔗</div>
+        <div class="pay-name">Link de pago</div>
+        <div class="pay-desc">Culqi / tarjeta</div>
+      </div>
+      <div class="pay-option" onclick="selectPay(this)">
+        <div class="pay-icon">🏦</div>
+        <div class="pay-name">Transferencia</div>
+        <div class="pay-desc">BCP / Interbank</div>
+      </div>
+      <div class="pay-option" onclick="selectPay(this)">
+        <div class="pay-icon">💵</div>
+        <div class="pay-name">Efectivo</div>
+        <div class="pay-desc">Pago en mano</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Cliente</label>
+      <input class="form-input" type="text" value="Karla López" placeholder="Nombre del cliente">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Descripción del producto</label>
+      <input class="form-input" type="text" value="Vestido rosado talla M" placeholder="¿Qué está comprando?">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Monto (S/)</label>
+      <input class="form-input" type="number" value="180" placeholder="0.00">
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:8px">
+      <button class="btn btn-secondary" style="flex:1" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" style="flex:2" onclick="processCobro()">
+        Generar cobro
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif">
+  <span class="notif-icon" id="notifIcon">✅</span>
+  <span id="notifText">Acción completada</span>
+</div>
+
+<script>
+  // ── WELCOME / HOME ──────────────────────────────────────────
+  function goHome() {
+    // Hide all views
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    // Show welcome screen
+    const ws = document.getElementById('welcomeScreen');
+    ws.style.display = 'flex';
+    ws.classList.remove('hiding');
+  }
+
+  function enterApp(target) {
+    // Dismiss welcome screen with animation
+    const ws = document.getElementById('welcomeScreen');
+    ws.classList.add('hiding');
+    setTimeout(() => { ws.style.display = 'none'; }, 500);
+
+    if (target === 'cobro') {
+      // Make sure at least one view is active so layout shows
+      const first = document.querySelector('.nav-item[data-view]');
+      if (first) showView(first.dataset.view, first);
+      setTimeout(() => openCobro(), 100);
+    } else {
+      const navItem = document.querySelector(`.nav-item[data-view="${target}"]`);
+      if (navItem) showView(target, navItem);
+    }
+  }
+
+  // ── VIEW SWITCHING ───────────────────────────────────────────
+  function showView(view, navItem) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+    const viewEl = document.getElementById('view-' + view);
+    if (viewEl) viewEl.classList.add('active');
+    if (navItem) navItem.classList.add('active');
+
+    const titles = {
+      dashboard:    ['Dashboard',              'Resumen de ventas · Hoy, 24 Abr 2026'],
+      inbox:        ['Bandeja Unificada',       'WhatsApp + Instagram · 5 sin leer'],
+      crm:          ['CRM / Pipeline',          '247 leads activos este mes'],
+      seguimientos: ['Motor de Seguimiento',    'Flujos automáticos de recuperación'],
+      promos:       ['Promos & Sorteos',        '3 activas · 1 programada']
+    };
+
+    if (titles[view]) {
+      document.getElementById('pageTitle').textContent = titles[view][0];
+      document.getElementById('pageSub').textContent   = titles[view][1];
+    }
+  }
+
+  // Notifications
+  let notifTimer;
+  function notify(msg) {
+    const el = document.getElementById('notif');
+    document.getElementById('notifText').textContent = msg;
+    el.classList.add('show');
+    clearTimeout(notifTimer);
+    notifTimer = setTimeout(() => el.classList.remove('show'), 3000);
+  }
+
+  // Modal
+  function openCobro() {
+    document.getElementById('cobroModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('cobroModal').classList.remove('open');
+  }
+
+  document.getElementById('cobroModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  function selectPay(el) {
+    document.querySelectorAll('.pay-option').forEach(p => p.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function processCobro() {
+    closeModal();
+    const monto = document.querySelector('.modal input[type=number]')?.value || '180';
+    notify(`✅ Cobrando S/${monto} — Enviando instrucciones al cliente por WhatsApp`);
+    setTimeout(() => notify('💰 Link de pago copiado al portapapeles'), 2000);
+  }
+
+  // Inbox
+  function selectConv(el, name, channel, color) {
+    document.querySelectorAll('.conv-item').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+
+    const initials = name.split(' ').map(n=>n[0]).join('');
+    document.getElementById('chatAvatar').textContent = initials;
+    document.getElementById('chatAvatar').style.color = color;
+    document.getElementById('chatAvatar').style.background = color.replace(')', ', 0.15)').replace('rgb', 'rgba');
+    document.getElementById('chatName').textContent = name;
+    document.getElementById('chatChannel').textContent = `● ${channel} · En línea`;
+
+    // Remove unread dot
+    const dot = el.querySelector('.unread-dot');
+    if (dot) dot.remove();
+  }
+
+  // Send message
+  function sendMsg(text) {
+    const input = document.getElementById('msgInput');
+    const msg = text || input.value.trim();
+    if (!msg) return;
+
+    const container = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.className = 'msg out';
+    div.innerHTML = `
+      <div class="msg-bubble">${msg}</div>
+      <div class="msg-time">ahora ✓✓</div>
+    `;
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+
+    if (!text) input.value = '';
+
+    // Simulate reply
+    setTimeout(() => {
+      const replies = [
+        '¡Gracias! Ahora mismo te confirmo 🙏',
+        'Ok perfecto! y cuánto demora el delivery?',
+        'Siii me interesa! 💛 ¿Cómo pago?',
+        'Entendido, te escribo en un rato 👍',
+        '¡Qué bueno! Lo voy a pensar y te aviso'
+      ];
+      const reply = document.createElement('div');
+      reply.className = 'msg in';
+      reply.innerHTML = `
+        <div class="msg-bubble">${replies[Math.floor(Math.random()*replies.length)]}</div>
+        <div class="msg-time">ahora</div>
+      `;
+      container.appendChild(reply);
+      container.scrollTop = container.scrollHeight;
+      notify('💬 Nueva respuesta de cliente');
+    }, 1500);
+  }
+
+  // Auto-save on blur for editable messages
+  document.querySelectorAll('[contenteditable]').forEach(el => {
+    el.addEventListener('focus', () => el.style.outline = 'none');
+  });
+</script>
+</body>
+</html>
